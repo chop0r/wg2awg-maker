@@ -1,4 +1,8 @@
 # WG → AmneziaWG Converter
+## ⬇ Download
+👉 **[Download latest version](../../releases/latest)**
+
+---
 
 ---
 
