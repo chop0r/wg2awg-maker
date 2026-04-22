@@ -1,8 +1,13 @@
 # WG → AmneziaWG Converter
 ## ⬇ Download
+
 👉 **[Download latest version](../../releases/latest)**
 
----
+<p align="center">
+  <a href="../../releases/latest">
+    <img src="https://img.shields.io/badge/Download-Windows%20EXE-green?style=for-the-badge">
+  </a>
+</p>
 
 ---
 
