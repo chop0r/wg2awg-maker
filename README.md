@@ -1,135 +1,58 @@
-# WG → AmneziaWG Config Converter
-
-Tool for batch converting WireGuard configs into AmneziaWG format.
-Supports custom obfuscation parameters and provides a simple GUI.
+# WG → AmneziaWG Converter
 
 ---
 
-## ✨ Features
+##  Русский. Описание
 
-* Batch convert multiple `.conf` files
-* Custom obfuscation parameters:
+Простой графический инструмент для преобразования конфигураций WireGuard (WG) в формат AmneziaWG (AWG).
 
-  * Jc, Jmin, Jmax
-  * H1–H4
-  * S1–S4 (optional)
-  * I1–I5 (optional)
-* Editable MTU
-* Simple GUI (no terminal needed)
-* Automatic folder structure
+Может быть полезен, если:
+
+* у вас есть готовые WG-конфиги
+* нужно быстро адаптировать их под AmneziaWG
+* требуется массовая конвертация
 
 ---
 
-## 📦 How to use
+## ⚙️ Возможности
 
-1. Put your WireGuard configs into:
+* Графический интерфейс (без консоли)
+* Пакетная обработка `.conf` файлов
+* Настройка параметров (J, H, S, I, MTU)
+* Автоматическое создание выходных конфигов
+
+---
+
+## 🚀 Как использовать
+
+1. Запустите программу:
+
+   * `wg2awg.exe` (рекомендуется)
+   * или `run.bat` / `.ps1`
+
+2. При первом запуске создаются папки:
+
+   * `STOCK-CFGs` — исходные конфиги (WG)
+   * `USER-CFGs` — готовые конфиги (AWG)
+
+3. Поместите `.conf` файлы в:
 
    ```
    STOCK-CFGs
    ```
 
-2. Run:
+4. Вставьте ваш **PrivateKey**
 
-   ```
-   launch_me.bat
-   ```
+5. Укажите имя выходной папки (внутри USER-CFGs)
 
-3. In the GUI:
+6. При необходимости измените параметры:
 
-   * Enter your `PrivateKey`
-   * Enter output folder name (example: `tablet`)
-   * Adjust parameters if needed (optional)
+   * J / H / S / I / MTU
+     (можно оставить по умолчанию)
 
-4. Converted configs will appear in:
+7. Нажмите **Start**
 
-   ```
-   USER-CFGs/<your_folder>
-   ```
-
----
-
-## 📁 Project structure
-
-```
-AWG-cfg-maker/
-├── STOCK-CFGs      # original WireGuard configs
-├── USER-CFGs       # generated AmneziaWG configs
-├── launch_me.bat   # run with double click
-└── wg2awg-maker.ps1
-```
-
----
-
-## ⚙️ Notes
-
-* You can leave optional fields empty — they will not be added
-* Default values are already set
-* Works on Windows with PowerShell
-* UTF-8 without BOM is used for compatibility
-* The STOCK-CFGs folder is empty by default
-* Add your own WireGuard config files before using
-
----
-
-## 🚀 Why this tool?
-
-Creating AmneziaWG configs manually is slow and repetitive.
-This tool automates the process and makes it fast and flexible.
-
----
-
-## 📌 Requirements
-
-* Windows
-* PowerShell
-
----
-
-# 🇷🇺 Русская версия
-
-## WG → AmneziaWG Config Converter
-
-Инструмент для массовой конвертации конфигов WireGuard в формат AmneziaWG.
-Поддерживает настройку параметров обфускации и имеет простой графический интерфейс.
-
----
-
-## ✨ Возможности
-
-* Массовая конвертация `.conf` файлов
-* Настраиваемые параметры обфускации:
-
-  * Jc, Jmin, Jmax
-  * H1–H4
-  * S1–S4 (опционально)
-  * I1–I5 (опционально)
-* Редактируемый MTU
-* Простой графический интерфейс (без терминала)
-* Автоматическая структура папок
-
----
-
-## 📦 Как использовать
-
-1. Поместите WG конфиги в папку:
-
-   ```
-   STOCK-CFGs
-   ```
-
-2. Запустите:
-
-   ```
-   launch_me.bat
-   ```
-
-3. В окне программы:
-
-   * Вставьте `PrivateKey`
-   * Укажите имя папки (например: `tablet`)
-   * При необходимости измените параметры
-
-4. Готовые конфиги появятся в:
+8. Готовые конфиги появятся в:
 
    ```
    USER-CFGs/<ваша_папка>
@@ -137,37 +60,103 @@ This tool automates the process and makes it fast and flexible.
 
 ---
 
-## 📁 Структура проекта
+## ⚠️ Примечания
 
-```
-AWG-cfg-maker/
-├── STOCK-CFGs      # исходные WireGuard конфиги
-├── USER-CFGs       # сгенерированные конфиги AmneziaWG
-├── launch_me.bat   # запуск двойным кликом
-└── wg2awg-maker.ps1
-```
+* Значения по умолчанию работают стабильно,
+  но могут потребовать настройки
+* Если `.exe` не запускается — используйте `.bat` или `.ps1`
+* Антивирус может предупреждать о `.exe` (это нормально для ps2exe)
 
 ---
 
-## ⚙️ Примечания
+## 🖼 Интерфейс
 
-* Пустые поля не добавляются в конфиг
-* Значения по умолчанию уже заданы
-* Работает на Windows (PowerShell)
-* Используется UTF-8 без BOM
-* Папка STOCK-CFGs изначально пустая
-* Перед использованием добавьте туда свои WireGuard конфиги
+![UI](RU-info.png)
 
 ---
 
-## 🚀 Зачем этот инструмент?
+## 📦 Файлы
 
-Создание конфигов AmneziaWG вручную — долгий и однообразный процесс.
-Этот инструмент автоматизирует его и делает быстрым и удобным.
+* `wg2awg.exe` — основная программа
+* `wg2awg-maker.ps1` — исходный скрипт
+* `run.bat` — альтернативный запуск
 
 ---
 
-## 📌 Требования
+## English. Description
 
-* Windows
-* PowerShell
+A simple GUI tool for converting WireGuard (WG) configurations into AmneziaWG (AWG) format.
+
+Useful if you:
+
+* already have WG configs
+* need to adapt them for AmneziaWG
+* want to batch convert configs
+
+---
+
+## ⚙️ Features
+
+* GUI (no console)
+* Batch processing of `.conf` files
+* Adjustable parameters (J, H, S, I, MTU)
+* Automatic config generation
+
+---
+
+## 🚀 Usage
+
+1. Run the program:
+
+   * `wg2awg.exe` (recommended)
+   * or `run.bat` / `.ps1`
+
+2. On first launch, folders will be created:
+
+   * `STOCK-CFGs` — source configs (WG)
+   * `USER-CFGs` — output configs (AWG)
+
+3. Put your `.conf` files into:
+
+   ```
+   STOCK-CFGs
+   ```
+
+4. Enter your **PrivateKey**
+
+5. Specify output folder name (inside USER-CFGs)
+
+6. Adjust parameters if needed:
+
+   * J / H / S / I / MTU
+     (can be left as default)
+
+7. Click **Start**
+
+8. Converted configs will appear in:
+
+   ```
+   USER-CFGs/<your_folder>
+   ```
+
+---
+
+## ⚠️ Notes
+
+* Default values work reliably, but may require adjustment
+* If `.exe` does not run — use `.bat` or `.ps1`
+* Antivirus warnings are possible (common for ps2exe builds)
+
+---
+
+## 🖼 Interface
+
+![UI](ENG-info.png)
+
+---
+
+## 📦 Files
+
+* `wg2awg.exe` — main program
+* `wg2awg-maker.ps1` — source script
+* `run.bat` — fallback launcher
