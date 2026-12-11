@@ -1,0 +1,5 @@
+*.exe
+STOCK-CFGs/
+USER-CFGs/
+*.conf
+/studio-ui-preview.png

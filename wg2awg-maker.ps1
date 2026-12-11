@@ -29,7 +29,7 @@ $markup = @'
  <Grid Margin="28,22,28,18"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
   <DockPanel Margin="0,0,0,18">
    <Button Name="AppearanceButton" DockPanel.Dock="Right" Content="Тема: тёмная" VerticalAlignment="Top" AutomationProperties.Name="Переключить оформление"/>
-   <StackPanel><TextBlock Text="WG2AWG MAKER  /  STUDIO PREVIEW" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Accent}"/><TextBlock Text="Конвертер конфигураций" FontSize="29" FontWeight="SemiBold" Margin="0,4,0,2"/><TextBlock Text="WireGuard → AmneziaWG" Foreground="{DynamicResource Muted}"/></StackPanel>
+   <StackPanel><TextBlock Text="WG2AWG MAKER  /  STUDIO" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Accent}"/><TextBlock Text="Конвертер конфигураций" FontSize="29" FontWeight="SemiBold" Margin="0,4,0,2"/><TextBlock Text="WireGuard → AmneziaWG" Foreground="{DynamicResource Muted}"/></StackPanel>
   </DockPanel>
   <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,2,6">
    <ScrollViewer.Resources>
