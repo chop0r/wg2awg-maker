@@ -94,6 +94,30 @@ $jcBox   = AddField "Jc"   "8"   0 0
 $jminBox = AddField "Jmin" "129" 0 1
 $jmaxBox = AddField "Jmax" "179" 0 2
 
+# Generate only client-local J values. H/S/I must not be changed here:
+# these may depend on the protocol version and/or the matching server profile.
+function New-JSettings {
+    [pscustomobject]@{
+        Jc   = Get-Random -Minimum 4 -Maximum 13
+        Jmin = Get-Random -Minimum 8 -Maximum 25
+        Jmax = Get-Random -Minimum 64 -Maximum 97
+    }
+}
+
+$randomJ = New-Object System.Windows.Forms.Button
+$randomJ.Text = "Randomize J values"
+$randomJ.AccessibleDescription = "Fills Jc, Jmin and Jmax only. Does not change server-matched settings or write files."
+$randomJ.AutoSize = $true
+$randomJTip = New-Object System.Windows.Forms.ToolTip
+$randomJTip.SetToolTip($randomJ, $randomJ.AccessibleDescription)
+$grid.Controls.Add($randomJ, 0, 3) | Out-Null
+$randomJ.Add_Click({
+    $j = New-JSettings
+    $jcBox.Text = [string]$j.Jc
+    $jminBox.Text = [string]$j.Jmin
+    $jmaxBox.Text = [string]$j.Jmax
+})
+$form.Add_Disposed({ $randomJTip.Dispose() })
 # H
 $h1Box = AddField "H1" "1" 1 0
 $h2Box = AddField "H2" "2" 1 1
