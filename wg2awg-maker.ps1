@@ -1,4 +1,4 @@
-[System.Console]::SetOut([System.IO.TextWriter]::Null)
+﻿[System.Console]::SetOut([System.IO.TextWriter]::Null)
 [System.Console]::SetError([System.IO.TextWriter]::Null)
 
 $ErrorActionPreference = "SilentlyContinue"
@@ -62,7 +62,7 @@ $grid.ColumnCount = 3
 $grid.RowCount = 4
 $grid.Dock = "Top"
 $grid.AutoSize = $true
-$grid.Padding = "10"
+$grid.Padding = New-Object System.Windows.Forms.Padding(10)
 
 $grid.ColumnStyles.Add((New-Object System.Windows.Forms.ColumnStyle([System.Windows.Forms.SizeType]::Percent,33))) | Out-Null
 $grid.ColumnStyles.Add((New-Object System.Windows.Forms.ColumnStyle([System.Windows.Forms.SizeType]::Percent,33))) | Out-Null
@@ -185,6 +185,79 @@ $logBox.Multiline = $true
 $logBox.ScrollBars = "Vertical"
 $main.Controls.Add($logBox) | Out-Null
 
+# The option changes only this window; conversion settings remain untouched.
+$themeFile = Join-Path (Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'wg2awg-maker') 'theme.txt'
+$themePicker = New-Object System.Windows.Forms.ComboBox
+$themePicker.DropDownStyle = 'DropDownList'
+$themePicker.AccessibleName = 'Appearance'
+$themePicker.Width = 132
+[void]$themePicker.Items.Add('System theme')
+[void]$themePicker.Items.Add('Terracotta')
+$btnPanel.Controls.Add($themePicker) | Out-Null
+
+$themeDefaults = @{}
+$themeUiFont = New-Object System.Drawing.Font('Segoe UI', 9)
+$warmBg = [Drawing.ColorTranslator]::FromHtml('#F7F2E9')
+$warmSurface = [Drawing.ColorTranslator]::FromHtml('#FFFCF6')
+$warmText = [Drawing.ColorTranslator]::FromHtml('#302822')
+$warmAccent = [Drawing.ColorTranslator]::FromHtml('#A64E32')
+
+function Set-WindowTheme([System.Windows.Forms.Control]$control, [bool]$warm) {
+    if (!$themeDefaults.ContainsKey($control)) {
+        $state = @{ Back = $control.BackColor; Fore = $control.ForeColor; Font = $control.Font }
+        if ($control -is [System.Windows.Forms.Button]) {
+            $state.Visual = $control.UseVisualStyleBackColor
+            $state.Flat = $control.FlatStyle
+        }
+        $themeDefaults[$control] = $state
+    }
+    $original = $themeDefaults[$control]
+    if ($warm) {
+        $control.Font = $themeUiFont
+        $control.ForeColor = $warmText
+        if ($control -is [System.Windows.Forms.TextBoxBase] -or $control -is [System.Windows.Forms.ComboBox]) {
+            $control.BackColor = $warmSurface
+        } elseif ($control -is [System.Windows.Forms.Button]) {
+            $control.UseVisualStyleBackColor = $false
+            $control.FlatStyle = 'Flat'
+            if ($control -eq $startBtn) {
+                $control.BackColor = $warmAccent
+                $control.ForeColor = [Drawing.Color]::White
+            } else {
+                $control.BackColor = $warmSurface
+            }
+        } else {
+            $control.BackColor = $warmBg
+        }
+    } else {
+        $control.Font = $original.Font
+        $control.ForeColor = $original.Fore
+        $control.BackColor = $original.Back
+        if ($control -is [System.Windows.Forms.Button]) {
+            $control.FlatStyle = $original.Flat
+            $control.UseVisualStyleBackColor = $original.Visual
+        }
+    }
+    foreach ($child in $control.Controls) { Set-WindowTheme $child $warm }
+}
+
+$initialTheme = 0
+try {
+    if ([IO.File]::Exists($themeFile) -and [IO.File]::ReadAllText($themeFile).Trim() -eq 'terracotta') { $initialTheme = 1 }
+} catch { }
+$themePicker.SelectedIndex = $initialTheme
+if ($initialTheme -eq 1) { Set-WindowTheme $form $true }
+
+$themePicker.Add_SelectedIndexChanged({
+    $warm = $themePicker.SelectedIndex -eq 1
+    Set-WindowTheme $form $warm
+    try {
+        [void][IO.Directory]::CreateDirectory((Split-Path -Parent $themeFile))
+        $tag = if ($warm) { 'terracotta' } else { 'system' }
+        [IO.File]::WriteAllText($themeFile, $tag)
+    } catch { }
+})
+$form.Add_Disposed({ $themeUiFont.Dispose() })
 function Log($msg) {
     $logBox.AppendText("$msg`r`n") | Out-Null
 }
