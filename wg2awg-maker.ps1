@@ -28,8 +28,8 @@ $markup = @'
  </Window.Resources>
  <Grid Margin="28,22,28,18"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
   <DockPanel Margin="0,0,0,18">
-   <Button Name="AppearanceButton" DockPanel.Dock="Right" Content="Тема: тёмная" VerticalAlignment="Top" AutomationProperties.Name="Переключить оформление"/>
-   <StackPanel><TextBlock Text="WG2AWG MAKER  /  STUDIO" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Accent}"/><TextBlock Text="Конвертер конфигураций" FontSize="29" FontWeight="SemiBold" Margin="0,4,0,2"/><TextBlock Text="WireGuard → AmneziaWG" Foreground="{DynamicResource Muted}"/></StackPanel>
+   <Button Name="LanguageButton" DockPanel.Dock="Right" Content="EN" Margin="8,0,0,0" VerticalAlignment="Top" AutomationProperties.Name="{DynamicResource UiSwitchLanguage}"/><Button Name="AppearanceButton" DockPanel.Dock="Right" Content="{DynamicResource UiDark}" VerticalAlignment="Top" AutomationProperties.Name="{DynamicResource UiSwitchTheme}"/>
+   <StackPanel><TextBlock Text="WG2AWG MAKER  /  STUDIO" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Accent}"/><TextBlock Text="{DynamicResource UiTitle}" FontSize="29" FontWeight="SemiBold" Margin="0,4,0,2"/><TextBlock Text="WireGuard → AmneziaWG" Foreground="{DynamicResource Muted}"/></StackPanel>
   </DockPanel>
   <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,2,6">
    <ScrollViewer.Resources>
@@ -46,47 +46,47 @@ $markup = @'
    <StackPanel>
     <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="3*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="2*"/></Grid.ColumnDefinitions>
     <Border Style="{StaticResource Card}"><StackPanel>
-      <TextBlock Text="01  /  ФАЙЛЫ" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Accent}"/>
-      <TextBlock Text="Что конвертируем" FontSize="19" FontWeight="SemiBold" Margin="0,5,0,13"/>
-      <TextBlock Text="Исходная папка" Style="{StaticResource Label}"/>
-      <DockPanel><Button Name="SourceBrowse" Content="Выбрать" AutomationProperties.Name="Выбрать исходную папку" DockPanel.Dock="Right" Margin="7,0,0,0"/><TextBox Name="SourcePath" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" IsReadOnly="True" AutomationProperties.Name="Исходная папка"/></DockPanel>
-      <TextBlock Text="Папка для результата" Style="{StaticResource Label}" Margin="0,12,0,5"/>
-      <DockPanel><Button Name="OutputBrowse" Content="Выбрать" AutomationProperties.Name="Выбрать папку результата" DockPanel.Dock="Right" Margin="7,0,0,0"/><TextBox Name="OutputPath" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" IsReadOnly="True" AutomationProperties.Name="Папка результата"/></DockPanel>
+      <TextBlock Text="{DynamicResource UiFiles}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Accent}"/>
+      <TextBlock Text="{DynamicResource UiPickFiles}" FontSize="19" FontWeight="SemiBold" Margin="0,5,0,13"/>
+      <TextBlock Text="{DynamicResource UiSource}" Style="{StaticResource Label}"/>
+      <DockPanel><Button Name="SourceBrowse" Content="{DynamicResource UiChoose}" AutomationProperties.Name="{DynamicResource UiChooseSource}" DockPanel.Dock="Right" Margin="7,0,0,0"/><TextBox Name="SourcePath" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" IsReadOnly="True" AutomationProperties.Name="{DynamicResource UiSource}"/></DockPanel>
+      <TextBlock Text="{DynamicResource UiOutput}" Style="{StaticResource Label}" Margin="0,12,0,5"/>
+      <DockPanel><Button Name="OutputBrowse" Content="{DynamicResource UiChoose}" AutomationProperties.Name="{DynamicResource UiChooseOutput}" DockPanel.Dock="Right" Margin="7,0,0,0"/><TextBox Name="OutputPath" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" IsReadOnly="True" AutomationProperties.Name="Папка результата"/></DockPanel>
     </StackPanel></Border>
     <Border Grid.Column="2" Style="{StaticResource Card}"><StackPanel>
-      <TextBlock Text="02  /  КЛЮЧ" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Accent}"/>
-      <TextBlock Text="Приватный ключ" FontSize="19" FontWeight="SemiBold" Margin="0,5,0,13"/>
-      <TextBlock Text="Один ключ на весь пакет" Style="{StaticResource Label}"/>
+      <TextBlock Text="{DynamicResource UiKey}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Accent}"/>
+      <TextBlock Text="{DynamicResource UiPrivateKey}" FontSize="19" FontWeight="SemiBold" Margin="0,5,0,13"/>
+      <TextBlock Text="{DynamicResource UiOneKey}" Style="{StaticResource Label}"/>
       <DockPanel>
-       <Button Name="RevealKey" DockPanel.Dock="Right" Margin="7,0,0,0" Width="43" Padding="9,5" ToolTip="Показать ключ" AutomationProperties.Name="Показать ключ">
+       <Button Name="RevealKey" DockPanel.Dock="Right" Margin="7,0,0,0" Width="43" Padding="9,5" ToolTip="{DynamicResource UiReveal}" AutomationProperties.Name="{DynamicResource UiReveal}">
         <Grid Width="20" Height="20">
          <Path Data="M 1,10 Q 10,-1 19,10 Q 10,21 1,10 Z M 13,10 A 3,3 0 1 1 7,10 A 3,3 0 1 1 13,10" Stroke="{DynamicResource Ink}" StrokeThickness="1.5" StrokeLineJoin="Round"/>
          <Path Name="RevealSlash" Data="M 3,3 L 17,17" Stroke="{DynamicResource Accent}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed"/>
         </Grid>
        </Button>
        <Grid>
-        <PasswordBox Name="KeyField" AutomationProperties.Name="Приватный ключ" PasswordChar="●"/>
-        <TextBox Name="RevealedKey" AutomationProperties.Name="Приватный ключ (показан)" IsReadOnly="True" Visibility="Collapsed"/>
+        <PasswordBox Name="KeyField" AutomationProperties.Name="{DynamicResource UiPrivateKey}" PasswordChar="●"/>
+        <TextBox Name="RevealedKey" AutomationProperties.Name="{DynamicResource UiRevealed}" IsReadOnly="True" Visibility="Collapsed"/>
        </Grid>
       </DockPanel>
-      <TextBlock Text="Ключ попадёт только в готовые конфиги. В настройках и журнале его нет." Foreground="{DynamicResource Muted}" FontSize="12" Margin="0,10,0,0"/>
+      <TextBlock Text="{DynamicResource UiKeyHint}" Foreground="{DynamicResource Muted}" FontSize="12" Margin="0,10,0,0"/>
     </StackPanel></Border></Grid>
     <Border Style="{StaticResource Card}" Padding="15" Margin="0,14,0,0">
-      <Expander Name="Advanced" Header="  Дополнительные параметры">
+      <Expander Name="Advanced" Header="{DynamicResource UiAdvanced}">
        <StackPanel Margin="0,12,0,0">
-        <DockPanel Margin="0,0,0,8"><Button Name="Randomize" Content="Подобрать J" DockPanel.Dock="Right" Margin="8,0,0,0"/><TextBlock Text="Автоподбор меняет только J. Остальные параметры оставляйте совместимыми с сервером." Foreground="{DynamicResource Muted}" VerticalAlignment="Center" FontSize="12"/></DockPanel>
+        <DockPanel Margin="0,0,0,8"><Button Name="Randomize" Content="{DynamicResource UiRandomize}" DockPanel.Dock="Right" Margin="8,0,0,0"/><TextBlock Text="{DynamicResource UiAdvancedHint}" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" FontSize="12"/></DockPanel>
         <UniformGrid Columns="4"><StackPanel Margin="0,0,10,8"><TextBlock Text="Jc" Style="{StaticResource Label}"/><TextBox Name="JcField" AutomationProperties.Name="Jc"/></StackPanel><StackPanel Margin="0,0,10,8"><TextBlock Text="Jmin" Style="{StaticResource Label}"/><TextBox Name="JminField" AutomationProperties.Name="Jmin"/></StackPanel><StackPanel Margin="0,0,10,8"><TextBlock Text="Jmax" Style="{StaticResource Label}"/><TextBox Name="JmaxField" AutomationProperties.Name="Jmax"/></StackPanel><StackPanel Margin="0,0,10,8"><TextBlock Text="MTU" Style="{StaticResource Label}"/><TextBox Name="MTUField" AutomationProperties.Name="MTU"/></StackPanel><StackPanel Margin="0,0,10,8"><TextBlock Text="H1" Style="{StaticResource Label}"/><TextBox Name="H1Field" AutomationProperties.Name="H1"/></StackPanel><StackPanel Margin="0,0,10,8"><TextBlock Text="H2" Style="{StaticResource Label}"/><TextBox Name="H2Field" AutomationProperties.Name="H2"/></StackPanel><StackPanel Margin="0,0,10,8"><TextBlock Text="H3" Style="{StaticResource Label}"/><TextBox Name="H3Field" AutomationProperties.Name="H3"/></StackPanel><StackPanel Margin="0,0,10,8"><TextBlock Text="H4" Style="{StaticResource Label}"/><TextBox Name="H4Field" AutomationProperties.Name="H4"/></StackPanel><StackPanel Margin="0,0,10,8"><TextBlock Text="S1" Style="{StaticResource Label}"/><TextBox Name="S1Field" AutomationProperties.Name="S1"/></StackPanel><StackPanel Margin="0,0,10,8"><TextBlock Text="S2" Style="{StaticResource Label}"/><TextBox Name="S2Field" AutomationProperties.Name="S2"/></StackPanel><StackPanel Margin="0,0,10,8"><TextBlock Text="S3" Style="{StaticResource Label}"/><TextBox Name="S3Field" AutomationProperties.Name="S3"/></StackPanel><StackPanel Margin="0,0,10,8"><TextBlock Text="S4" Style="{StaticResource Label}"/><TextBox Name="S4Field" AutomationProperties.Name="S4"/></StackPanel></UniformGrid>
         <UniformGrid Columns="2"><StackPanel Margin="0,0,10,8"><TextBlock Text="I1" Style="{StaticResource Label}"/><TextBox Name="I1Field" AutomationProperties.Name="I1"/></StackPanel><StackPanel Margin="0,0,10,8"><TextBlock Text="I2" Style="{StaticResource Label}"/><TextBox Name="I2Field" AutomationProperties.Name="I2"/></StackPanel><StackPanel Margin="0,0,10,8"><TextBlock Text="I3" Style="{StaticResource Label}"/><TextBox Name="I3Field" AutomationProperties.Name="I3"/></StackPanel><StackPanel Margin="0,0,10,8"><TextBlock Text="I4" Style="{StaticResource Label}"/><TextBox Name="I4Field" AutomationProperties.Name="I4"/></StackPanel><StackPanel Margin="0,0,10,8"><TextBlock Text="I5" Style="{StaticResource Label}"/><TextBox Name="I5Field" AutomationProperties.Name="I5"/></StackPanel></UniformGrid>
        </StackPanel>
       </Expander>
     </Border>
     <Border Name="ReportCard" Style="{StaticResource Card}" Padding="15" Margin="0,10,0,0" Visibility="Collapsed">
-      <Expander Name="Details" Header="  Журнал последней операции"><TextBox Name="Journal" Margin="0,10,0,0" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True" MaxHeight="145" VerticalScrollBarVisibility="Auto"/></Expander>
+      <Expander Name="Details" Header="{DynamicResource UiJournal}"><TextBox Name="Journal" Margin="0,10,0,0" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True" MaxHeight="145" VerticalScrollBarVisibility="Auto"/></Expander>
     </Border>
    </StackPanel>
   </ScrollViewer>
   <Border Grid.Row="2" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Margin="0,10,0,0" Padding="0,12,0,0">
-   <DockPanel><StackPanel DockPanel.Dock="Right" Orientation="Horizontal"><Button Name="OpenResult" Content="Открыть папку" Margin="0,0,9,0"/><Button Name="ConvertButton" Content="Конвертировать" Background="{DynamicResource Accent}" Foreground="{DynamicResource AccentInk}" BorderBrush="{DynamicResource Accent}" Padding="18,9"/></StackPanel><StackPanel VerticalAlignment="Center"><TextBlock Name="Status" Text="Выберите исходную папку" FontWeight="SemiBold" Margin="0,0,8,2"/><TextBlock Name="FileCount" Foreground="{DynamicResource Muted}" FontSize="12" Margin="0,0,8,0"/></StackPanel></DockPanel>
+   <DockPanel><StackPanel DockPanel.Dock="Right" Orientation="Horizontal"><Button Name="OpenResult" Content="{DynamicResource UiOpen}" Margin="0,0,9,0"/><Button Name="ConvertButton" Content="{DynamicResource UiConvert}" Background="{DynamicResource Accent}" Foreground="{DynamicResource AccentInk}" BorderBrush="{DynamicResource Accent}" Padding="18,9"/></StackPanel><StackPanel VerticalAlignment="Center"><TextBlock Name="Status" Text="{DynamicResource UiInitial}" FontWeight="SemiBold" Margin="0,0,8,2"/><TextBlock Name="FileCount" Foreground="{DynamicResource Muted}" FontSize="12" Margin="0,0,8,0"/></StackPanel></DockPanel>
   </Border>
  </Grid>
 </Window>
@@ -95,7 +95,7 @@ $reader = [Xml.XmlNodeReader]::new([xml]$markup)
 $window = [Windows.Markup.XamlReader]::Load($reader)
 $reader.Close()
 $parts = @{}
-foreach ($name in 'AppearanceButton','SourceBrowse','OutputBrowse','SourcePath','OutputPath','KeyField','RevealKey','RevealedKey','RevealSlash','Advanced','Randomize','ReportCard','Details','Journal','OpenResult','ConvertButton','Status','FileCount','JcField','JminField','JmaxField','MTUField','H1Field','H2Field','H3Field','H4Field','S1Field','S2Field','S3Field','S4Field','I1Field','I2Field','I3Field','I4Field','I5Field') {
+foreach ($name in 'LanguageButton','AppearanceButton','SourceBrowse','OutputBrowse','SourcePath','OutputPath','KeyField','RevealKey','RevealedKey','RevealSlash','Advanced','Randomize','ReportCard','Details','Journal','OpenResult','ConvertButton','Status','FileCount','JcField','JminField','JmaxField','MTUField','H1Field','H2Field','H3Field','H4Field','S1Field','S2Field','S3Field','S4Field','I1Field','I2Field','I3Field','I4Field','I5Field') {
     $parts[$name] = $window.FindName($name)
     if (!$parts[$name]) { throw "Missing UI element: $name" }
 }
@@ -108,10 +108,134 @@ $base = (Get-Location).Path
 $parts.SourcePath.Text = Join-Path $base 'STOCK-CFGs'
 $parts.OutputPath.Text = Join-Path $base 'USER-CFGs\converted'
 $themeFile = Join-Path (Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'wg2awg-maker') 'studio-theme.txt'
+$langFile = Join-Path (Split-Path -Parent $themeFile) 'studio-language.txt'
+$script:locale = if ([Globalization.CultureInfo]::CurrentUICulture.TwoLetterISOLanguageName -eq 'ru') { 'ru' } else { 'en' }
+try {
+    if ([IO.File]::Exists($langFile)) {
+        $choice = [IO.File]::ReadAllText($langFile).Trim()
+        if ($choice -in 'ru','en') { $script:locale = $choice }
+    }
+} catch {}
+$words = @{
+    ru = @{
+        Title = 'Конвертер конфигураций'
+        Files = '01  /  ФАЙЛЫ'
+        PickFiles = 'Что конвертируем'
+        Source = 'Исходная папка'
+        Choose = 'Выбрать'
+        ChooseSource = 'Выбрать исходную папку'
+        Output = 'Папка для результата'
+        ChooseOutput = 'Выбрать папку результата'
+        Key = '02  /  КЛЮЧ'
+        PrivateKey = 'Приватный ключ'
+        OneKey = 'Один ключ на весь пакет'
+        Reveal = 'Показать ключ'
+        Hide = 'Скрыть ключ'
+        Revealed = 'Приватный ключ (показан)'
+        KeyHint = 'Ключ попадёт только в готовые конфиги. В настройках и журнале его нет.'
+        Advanced = '  Дополнительные параметры'
+        Randomize = 'Подобрать J'
+        AdvancedHint = 'Автоподбор меняет только J. Остальные параметры оставляйте совместимыми с сервером.'
+        Journal = '  Журнал последней операции'
+        Open = 'Открыть папку'
+        Convert = 'Конвертировать'
+        Initial = 'Выберите исходную папку'
+        SwitchTheme = 'Переключить оформление'
+        Dark = 'Тема: тёмная'
+        Warm = 'Тема: терракота'
+        SwitchLanguage = 'Переключить на английский'
+        NeedFiles = 'Выберите папку с файлами .conf'
+        NeedOutput = 'Выберите отдельную папку для результата'
+        NeedKey = 'Введите приватный ключ'
+        Ready = 'Всё готово к конвертации'
+        Count = 'Файлов .conf: {0}'
+        FolderFailed = 'Не удалось создать папку результата'
+        FolderHint = 'Проверьте выбранную папку и права записи.'
+        Skipped = 'Пропущен (уже существует): {0}'
+        Saved = 'Сохранён: {0}'
+        Failed = 'Не удалось обработать: {0}'
+        Done = 'Готово: {0} из {1}'
+        Counts = 'Пропущено: {0}  ·  Ошибок: {1}'
+    }
+    en = @{
+        Title = 'Config converter'
+        Files = '01  /  FILES'
+        PickFiles = 'Files to convert'
+        Source = 'Source folder'
+        Choose = 'Browse'
+        ChooseSource = 'Browse source folder'
+        Output = 'Output folder'
+        ChooseOutput = 'Browse output folder'
+        Key = '02  /  KEY'
+        PrivateKey = 'Private key'
+        OneKey = 'One key for the whole batch'
+        Reveal = 'Show private key'
+        Hide = 'Hide private key'
+        Revealed = 'Private key (visible)'
+        KeyHint = 'The key is written only to output configs, never to settings or logs.'
+        Advanced = '  Advanced settings'
+        Randomize = 'Randomize J'
+        AdvancedHint = 'Randomizing changes only the J settings. Keep the others compatible with your server.'
+        Journal = '  Last conversion log'
+        Open = 'Open folder'
+        Convert = 'Convert'
+        Initial = 'Choose a source folder'
+        SwitchTheme = 'Switch appearance'
+        Dark = 'Theme: dark'
+        Warm = 'Theme: terracotta'
+        SwitchLanguage = 'Switch to Russian'
+        NeedFiles = 'Choose a folder containing .conf files'
+        NeedOutput = 'Choose a separate output folder'
+        NeedKey = 'Enter the private key'
+        Ready = 'Ready to convert'
+        Count = '.conf files: {0}'
+        FolderFailed = 'Could not create the output folder'
+        FolderHint = 'Check the selected folder and write permissions.'
+        Skipped = 'Skipped (already exists): {0}'
+        Saved = 'Saved: {0}'
+        Failed = 'Could not convert: {0}'
+        Done = 'Converted: {0} of {1}'
+        Counts = 'Skipped: {0}  ·  Errors: {1}'
+    }
+}
+function T([string]$key) { $words[$script:locale][$key] }
+$script:summary = $null
+$journalEntries = [Collections.Generic.List[object]]::new()
+function Draw-Report {
+    if (!$script:summary) { return }
+    if ($script:summary.FolderFailed) {
+        $parts.Status.Text = T 'FolderFailed'
+    } else {
+        $parts.Status.Text = (T 'Done') -f $script:summary.Saved,$script:summary.Total
+        if ($script:summary.Skipped -or $script:summary.Failed) {
+            $parts.FileCount.Text = (T 'Counts') -f $script:summary.Skipped,$script:summary.Failed
+        }
+    }
+    foreach ($entry in $journalEntries) {
+        $line = T $entry.Kind
+        if ($entry.Name) { $line = $line -f $entry.Name }
+        $parts.Journal.AppendText($line + [Environment]::NewLine)
+    }
+}
+function Update-RevealLabel {
+    $label = if ($parts.RevealedKey.Visibility -eq 'Visible') { T 'Hide' } else { T 'Reveal' }
+    $parts.RevealKey.ToolTip = $label
+    [Windows.Automation.AutomationProperties]::SetName($parts.RevealKey, $label)
+}
+function Apply-Language {
+    foreach ($id in $words[$script:locale].Keys) { $window.Resources["Ui$id"] = T $id }
+    $window.Language = [Windows.Markup.XmlLanguage]::GetLanguage($(if ($script:locale -eq 'ru') { 'ru-RU' } else { 'en-US' }))
+    $parts.LanguageButton.Content = if ($script:locale -eq 'ru') { 'EN' } else { 'RU' }
+    $parts.LanguageButton.ToolTip = T 'SwitchLanguage'
+    Update-RevealLabel
+    Apply-Palette $script:activeTheme
+    Update-Ready ($null -ne $script:summary)
+    if ($script:summary) { $parts.Journal.Clear(); Draw-Report }
+}
 $dark = @{'Canvas'='#17181D';'Panel'='#212229';'Field'='#181A20';'Line'='#3E414A';'Ink'='#F3F0ED';'Muted'='#B5AFAD';'Accent'='#F0A587';'AccentInk'='#27150D';'Hover'='#333640'}
 $warm = @{'Canvas'='#F7F2E9';'Panel'='#FFFCF6';'Field'='#FFFAF1';'Line'='#B6A498';'Ink'='#302822';'Muted'='#625247';'Accent'='#A64E32';'AccentInk'='#FFFDF9';'Hover'='#F2E8DA'}
-$theme = 'dark'
-try { if ([IO.File]::Exists($themeFile) -and [IO.File]::ReadAllText($themeFile).Trim() -eq 'terracotta') { $theme = 'terracotta' } } catch {}
+$script:activeTheme = 'dark'
+try { if ([IO.File]::Exists($themeFile) -and [IO.File]::ReadAllText($themeFile).Trim() -eq 'terracotta') { $script:activeTheme = 'terracotta' } } catch {}
 function Apply-Palette([string]$name) {
     $palette = if ($name -eq 'terracotta') { $warm } else { $dark }
     foreach ($token in $palette.Keys) {
@@ -119,11 +243,11 @@ function Apply-Palette([string]$name) {
         $brush.Freeze()
         $window.Resources[$token] = $brush
     }
-    $parts.AppearanceButton.Content = if ($name -eq 'terracotta') { 'Тема: терракота' } else { 'Тема: тёмная' }
+    $parts.AppearanceButton.Content = if ($name -eq 'terracotta') { T 'Warm' } else { T 'Dark' }
 }
-Apply-Palette $theme
+Apply-Palette $script:activeTheme
 $parts.AppearanceButton.Add_Click({
-    $next = if ($parts.AppearanceButton.Content -eq 'Тема: тёмная') { 'terracotta' } else { 'dark' }
+    $next = if ($script:activeTheme -eq 'dark') { 'terracotta' } else { 'dark' }; $script:activeTheme = $next
     Apply-Palette $next
     try {
         [void][IO.Directory]::CreateDirectory((Split-Path -Parent $themeFile))
@@ -150,9 +274,10 @@ function Update-Ready([bool]$preserveStatus = $false) {
     $same = $hasOutput -and ($parts.SourcePath.Text.TrimEnd('\') -ieq $parts.OutputPath.Text.TrimEnd('\'))
     $parts.ConvertButton.IsEnabled = $count -gt 0 -and $hasKey -and $hasOutput -and !$same
     $parts.OpenResult.IsEnabled = [IO.Directory]::Exists($parts.OutputPath.Text)
-    $parts.FileCount.Text = "Файлов .conf: $count"
+    $parts.FileCount.Text = (T 'Count') -f $count
     if (!$preserveStatus) {
-        $parts.Status.Text = if ($count -eq 0) { 'Выберите папку с файлами .conf' } elseif (!$hasOutput -or $same) { 'Выберите отдельную папку для результата' } elseif (!$hasKey) { 'Введите приватный ключ' } else { 'Всё готово к конвертации' }
+        $script:summary = $null
+        $parts.Status.Text = if ($count -eq 0) { T 'NeedFiles' } elseif (!$hasOutput -or $same) { T 'NeedOutput' } elseif (!$hasKey) { T 'NeedKey' } else { T 'Ready' }
     }
 }
 $parts.SourceBrowse.Add_Click({ $p = Pick-Folder $parts.SourcePath.Text; if ($p) { $parts.SourcePath.Text = $p; Update-Ready } })
@@ -165,18 +290,15 @@ $parts.RevealKey.Add_Click({
         $parts.KeyField.Visibility = 'Collapsed'
         $parts.RevealedKey.Visibility = 'Visible'
         $parts.RevealSlash.Visibility = 'Visible'
-        $label = 'Скрыть ключ'
     } else {
         $parts.RevealedKey.Visibility = 'Collapsed'
         $parts.RevealedKey.Clear()
         $parts.KeyField.Visibility = 'Visible'
         $parts.RevealSlash.Visibility = 'Collapsed'
-        $label = 'Показать ключ'
     }
-    $parts.RevealKey.ToolTip = $label
-    [Windows.Automation.AutomationProperties]::SetName($parts.RevealKey, $label)
+    Update-RevealLabel
 })
-$window.Add_Activated({ Update-Ready ($parts.ReportCard.Visibility -eq 'Visible') })
+$window.Add_Activated({ Update-Ready ($null -ne $script:summary) })
 $parts.OpenResult.Add_Click({ if ([IO.Directory]::Exists($parts.OutputPath.Text)) { Invoke-Item -LiteralPath $parts.OutputPath.Text } })
 $parts.Randomize.Add_Click({
     $parts.JcField.Text = [string](Get-Random -Minimum 4 -Maximum 13)
@@ -189,19 +311,21 @@ $parts.ConvertButton.Add_Click({
     $outDir = $parts.OutputPath.Text
     $parts.ReportCard.Visibility = 'Visible'
     $parts.Journal.Clear()
+    $journalEntries.Clear()
     $saved=0; $skipped=0; $failed=0
     try { [void][IO.Directory]::CreateDirectory($outDir) }
     catch {
-        $parts.Status.Text = 'Не удалось создать папку результата'
+        $script:summary = @{ FolderFailed = $true }
         $parts.Details.IsExpanded = $true
-        $parts.Journal.Text = 'Проверьте выбранную папку и права записи.'
+        $journalEntries.Add(@{Kind='FolderHint'})
+        Draw-Report
         return
     }
     foreach ($file in $files) {
         $outPath = Join-Path $outDir $file.Name
         if ([IO.File]::Exists($outPath)) {
             $skipped++
-            $parts.Journal.AppendText("Пропущен (уже существует): $($file.Name)`r`n")
+            $journalEntries.Add(@{Kind='Skipped';Name=$file.Name})
             continue
         }
         try {
@@ -227,16 +351,24 @@ $parts.ConvertButton.Add_Click({
                 try { foreach ($line in $new) { $writer.WriteLine($line) } } finally { $writer.Dispose() }
             } finally { $stream.Dispose() }
             $saved++
-            $parts.Journal.AppendText("Сохранён: $($file.Name)`r`n")
+            $journalEntries.Add(@{Kind='Saved';Name=$file.Name})
         } catch {
             $failed++
-            $parts.Journal.AppendText("Не удалось обработать: $($file.Name)`r`n")
+            $journalEntries.Add(@{Kind='Failed';Name=$file.Name})
         }
     }
-    $parts.Status.Text = "Готово: $saved из $($files.Count)"
+    $script:summary = @{Saved=$saved;Total=$files.Count;Skipped=$skipped;Failed=$failed}
     $parts.Details.IsExpanded = $failed -gt 0
     Update-Ready $true
-    if($skipped -or $failed){$parts.FileCount.Text = "Пропущено: $skipped  ·  Ошибок: $failed"}
+    Draw-Report
 })
-Update-Ready
+$parts.LanguageButton.Add_Click({
+    $script:locale = if ($script:locale -eq 'ru') { 'en' } else { 'ru' }
+    Apply-Language
+    try {
+        [void][IO.Directory]::CreateDirectory((Split-Path -Parent $langFile))
+        [IO.File]::WriteAllText($langFile,$script:locale)
+    } catch {}
+})
+Apply-Language
 [void]$window.ShowDialog()
