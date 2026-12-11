@@ -14,7 +14,7 @@
 
 В **Дополнительных параметрах** можно настроить поля под свою конфигурацию. Кнопка **Подобрать J** меняет только `Jc`, `Jmin` и `Jmax`. Остальные значения должны быть совместимы с вашим серверным профилем. Конвертер не проверяет работу туннеля и не меняет настройки VPN-сервера.
 
-Поле ключа скрыто на экране. Ключ не пишется в журнал и настройки приложения, но содержится в готовых `.conf`: храните их как секреты. Оформление переключается между тёмной темой и «Терракотой». Используется локальный Segoe UI.
+Ключ скрыт по умолчанию. Нажмите на значок глаза, чтобы показать или снова скрыть его. Ключ не пишется в журнал и настройки приложения, но содержится в готовых `.conf`: храните их как секреты. Оформление переключается между тёмной темой и «Терракотой». Используется локальный Segoe UI.
 
 ## English
 
@@ -24,6 +24,6 @@ WG2AWG Maker is a portable Windows app that batch converts WireGuard `.conf` fil
 2. Pick the input folder (**Исходная папка**) and a separate output folder (**Папка для результата**). Enter the private key (**Приватный ключ**). The same entered key is used for the entire batch.
 3. Click **Конвертировать** (Convert), then **Открыть папку** (Open folder). Expand the log for details. The app skips existing output files rather than overwriting them.
 
-**Дополнительные параметры** opens advanced settings; **Подобрать J** randomizes only the J fields. Keep other settings compatible with your server profile. The app does not verify connectivity or change your VPN server. Output files include the private key and should be handled as secrets.
+**Дополнительные параметры** opens advanced settings; **Подобрать J** randomizes only the J fields. Keep other settings compatible with your server profile. The app does not verify connectivity or change your VPN server. The eye button shows or hides the private key. The key is hidden by default. Output files include the private key and should be handled as secrets.
 
 Source: [wg2awg-maker.ps1](wg2awg-maker.ps1). Previous builds remain in [Releases](https://github.com/chop0r/wg2awg-maker/releases).

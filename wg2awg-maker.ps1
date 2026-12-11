@@ -57,7 +57,18 @@ $markup = @'
       <TextBlock Text="02  /  КЛЮЧ" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Accent}"/>
       <TextBlock Text="Приватный ключ" FontSize="19" FontWeight="SemiBold" Margin="0,5,0,13"/>
       <TextBlock Text="Один ключ на весь пакет" Style="{StaticResource Label}"/>
-      <PasswordBox Name="KeyField" AutomationProperties.Name="Приватный ключ" PasswordChar="●"/>
+      <DockPanel>
+       <Button Name="RevealKey" DockPanel.Dock="Right" Margin="7,0,0,0" Width="43" Padding="9,5" ToolTip="Показать ключ" AutomationProperties.Name="Показать ключ">
+        <Grid Width="20" Height="20">
+         <Path Data="M 1,10 Q 10,-1 19,10 Q 10,21 1,10 Z M 13,10 A 3,3 0 1 1 7,10 A 3,3 0 1 1 13,10" Stroke="{DynamicResource Ink}" StrokeThickness="1.5" StrokeLineJoin="Round"/>
+         <Path Name="RevealSlash" Data="M 3,3 L 17,17" Stroke="{DynamicResource Accent}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed"/>
+        </Grid>
+       </Button>
+       <Grid>
+        <PasswordBox Name="KeyField" AutomationProperties.Name="Приватный ключ" PasswordChar="●"/>
+        <TextBox Name="RevealedKey" AutomationProperties.Name="Приватный ключ (показан)" IsReadOnly="True" Visibility="Collapsed"/>
+       </Grid>
+      </DockPanel>
       <TextBlock Text="Ключ попадёт только в готовые конфиги. В настройках и журнале его нет." Foreground="{DynamicResource Muted}" FontSize="12" Margin="0,10,0,0"/>
     </StackPanel></Border></Grid>
     <Border Style="{StaticResource Card}" Padding="15" Margin="0,14,0,0">
@@ -84,7 +95,7 @@ $reader = [Xml.XmlNodeReader]::new([xml]$markup)
 $window = [Windows.Markup.XamlReader]::Load($reader)
 $reader.Close()
 $parts = @{}
-foreach ($name in 'AppearanceButton','SourceBrowse','OutputBrowse','SourcePath','OutputPath','KeyField','Advanced','Randomize','ReportCard','Details','Journal','OpenResult','ConvertButton','Status','FileCount','JcField','JminField','JmaxField','MTUField','H1Field','H2Field','H3Field','H4Field','S1Field','S2Field','S3Field','S4Field','I1Field','I2Field','I3Field','I4Field','I5Field') {
+foreach ($name in 'AppearanceButton','SourceBrowse','OutputBrowse','SourcePath','OutputPath','KeyField','RevealKey','RevealedKey','RevealSlash','Advanced','Randomize','ReportCard','Details','Journal','OpenResult','ConvertButton','Status','FileCount','JcField','JminField','JmaxField','MTUField','H1Field','H2Field','H3Field','H4Field','S1Field','S2Field','S3Field','S4Field','I1Field','I2Field','I3Field','I4Field','I5Field') {
     $parts[$name] = $window.FindName($name)
     if (!$parts[$name]) { throw "Missing UI element: $name" }
 }
@@ -147,6 +158,24 @@ function Update-Ready([bool]$preserveStatus = $false) {
 $parts.SourceBrowse.Add_Click({ $p = Pick-Folder $parts.SourcePath.Text; if ($p) { $parts.SourcePath.Text = $p; Update-Ready } })
 $parts.OutputBrowse.Add_Click({ $p = Pick-Folder $parts.OutputPath.Text; if ($p) { $parts.OutputPath.Text = $p; Update-Ready } })
 $parts.KeyField.Add_PasswordChanged({ Update-Ready })
+$parts.RevealKey.Add_Click({
+    $show = $parts.RevealedKey.Visibility -ne 'Visible'
+    if ($show) {
+        $parts.RevealedKey.Text = $parts.KeyField.Password
+        $parts.KeyField.Visibility = 'Collapsed'
+        $parts.RevealedKey.Visibility = 'Visible'
+        $parts.RevealSlash.Visibility = 'Visible'
+        $label = 'Скрыть ключ'
+    } else {
+        $parts.RevealedKey.Visibility = 'Collapsed'
+        $parts.RevealedKey.Clear()
+        $parts.KeyField.Visibility = 'Visible'
+        $parts.RevealSlash.Visibility = 'Collapsed'
+        $label = 'Показать ключ'
+    }
+    $parts.RevealKey.ToolTip = $label
+    [Windows.Automation.AutomationProperties]::SetName($parts.RevealKey, $label)
+})
 $window.Add_Activated({ Update-Ready ($parts.ReportCard.Visibility -eq 'Visible') })
 $parts.OpenResult.Add_Click({ if ([IO.Directory]::Exists($parts.OutputPath.Text)) { Invoke-Item -LiteralPath $parts.OutputPath.Text } })
 $parts.Randomize.Add_Click({
